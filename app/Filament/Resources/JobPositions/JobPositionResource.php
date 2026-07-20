@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\JobPositions;
 
+use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\JobPositions\Pages\CreateJobPosition;
 use App\Filament\Resources\JobPositions\Pages\EditJobPosition;
 use App\Filament\Resources\JobPositions\Pages\ListJobPositions;
@@ -19,6 +20,8 @@ use UnitEnum;
 
 class JobPositionResource extends Resource
 {
+    use HidesFromEmployeeRole;
+
     protected static ?string $model = JobPosition::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

@@ -121,4 +121,14 @@ class Employee extends Model
     {
         return $this->hasMany(Reprimand::class);
     }
+
+    public function attendanceSummaries(): HasMany
+    {
+        return $this->hasMany(AttendanceSummary::class);
+    }
+
+    public function trainingParticipations(): HasMany
+    {
+        return $this->hasMany(TrainingParticipant::class);
+    }
 }

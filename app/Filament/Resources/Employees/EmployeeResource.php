@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Employees;
 
+use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\Employees\Pages\CreateEmployee;
 use App\Filament\Resources\Employees\Pages\EditEmployee;
 use App\Filament\Resources\Employees\Pages\ListEmployees;
@@ -21,6 +22,8 @@ use UnitEnum;
 
 class EmployeeResource extends Resource
 {
+    use HidesFromEmployeeRole;
+
     protected static ?string $model = Employee::class;
 
     protected static ?string $recordTitleAttribute = 'first_name';

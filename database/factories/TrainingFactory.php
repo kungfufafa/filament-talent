@@ -10,15 +10,18 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class TrainingFactory extends Factory
 {
+    protected $model = Training::class;
+
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
         return [
-            //
+            'title' => 'Training '.fake()->unique()->words(3, true),
+            'held_on' => fake()->date(),
+            'category' => 'Onboarding',
+            'notes' => null,
         ];
     }
 }

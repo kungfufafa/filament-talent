@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Groups;
 
+use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\Groups\Pages\CreateGroup;
 use App\Filament\Resources\Groups\Pages\EditGroup;
 use App\Filament\Resources\Groups\Pages\ListGroups;
@@ -19,6 +20,8 @@ use UnitEnum;
 
 class GroupResource extends Resource
 {
+    use HidesFromEmployeeRole;
+
     protected static ?string $model = Group::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

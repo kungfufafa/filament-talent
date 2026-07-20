@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Reprimands;
 
+use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\Reprimands\Pages\CreateReprimand;
 use App\Filament\Resources\Reprimands\Pages\EditReprimand;
 use App\Filament\Resources\Reprimands\Pages\ListReprimands;
@@ -19,6 +20,8 @@ use UnitEnum;
 
 class ReprimandResource extends Resource
 {
+    use HidesFromEmployeeRole;
+
     protected static ?string $model = Reprimand::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedExclamationTriangle;

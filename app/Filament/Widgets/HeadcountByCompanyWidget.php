@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Enums\EmployeeStatus;
+use App\Enums\UserRole;
 use App\Models\Company;
 use App\Models\Employee;
 use Filament\Widgets\StatsOverviewWidget;
@@ -13,6 +14,11 @@ class HeadcountByCompanyWidget extends StatsOverviewWidget
     protected static ?int $sort = 1;
 
     protected int|string|array $columnSpan = 'full';
+
+    public static function canView(): bool
+    {
+        return auth()->user()?->role !== UserRole::Employee;
+    }
 
     protected function getStats(): array
     {

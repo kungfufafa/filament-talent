@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\EmployeeChecklists;
 
+use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\EmployeeChecklists\Pages\CreateEmployeeChecklist;
 use App\Filament\Resources\EmployeeChecklists\Pages\EditEmployeeChecklist;
 use App\Filament\Resources\EmployeeChecklists\Pages\ListEmployeeChecklists;
@@ -19,6 +20,8 @@ use UnitEnum;
 
 class EmployeeChecklistResource extends Resource
 {
+    use HidesFromEmployeeRole;
+
     protected static ?string $model = EmployeeChecklist::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;

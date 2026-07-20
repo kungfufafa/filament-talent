@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ChecklistTemplates;
 
+use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\ChecklistTemplates\Pages\CreateChecklistTemplate;
 use App\Filament\Resources\ChecklistTemplates\Pages\EditChecklistTemplate;
 use App\Filament\Resources\ChecklistTemplates\Pages\ListChecklistTemplates;
@@ -19,6 +20,8 @@ use UnitEnum;
 
 class ChecklistTemplateResource extends Resource
 {
+    use HidesFromEmployeeRole;
+
     protected static ?string $model = ChecklistTemplate::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
