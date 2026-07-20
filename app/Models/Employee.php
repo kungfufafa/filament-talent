@@ -106,4 +106,19 @@ class Employee extends Model
     {
         return $this->hasOne(User::class);
     }
+
+    public function checklists(): HasMany
+    {
+        return $this->hasMany(EmployeeChecklist::class);
+    }
+
+    public function contracts(): HasMany
+    {
+        return $this->hasMany(EmploymentContract::class);
+    }
+
+    public function reprimands(): HasMany
+    {
+        return $this->hasMany(Reprimand::class);
+    }
 }

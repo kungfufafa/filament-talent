@@ -31,5 +31,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Supervisor User',
             'email' => 'supervisor@example.com',
         ]);
+
+        $this->call(ChecklistTemplateSeeder::class);
     }
 }
