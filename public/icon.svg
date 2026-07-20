@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+    <!-- Red background with rounded corners -->
+    <rect width="512" height="512" rx="108" fill="#DC2626"/>
+    <g fill="#FFFFFF">
+        <!-- Row 1: Top slanted trapezoid crossbar (full width T top) -->
+        <path d="M 116 112 L 396 45 L 396 152 L 116 152 Z"/>
+        <!-- Row 2: Upper horizontal crossbar -->
+        <path d="M 116 174 H 396 V 214 H 116 Z"/>
+        <!-- Row 3: Center stem block -->
+        <path d="M 216 236 H 296 V 276 H 216 Z"/>
+        <!-- Row 4: Lower stem block -->
+        <path d="M 216 298 H 296 V 338 H 216 Z"/>
+        <!-- Row 5: Bottom stem trapezoid (slanted up to right) -->
+        <path d="M 216 360 L 296 360 L 296 400 L 216 424 Z"/>
+    </g>
+</svg>
