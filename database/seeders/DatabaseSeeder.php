@@ -2,24 +2,34 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
+use App\Models\Group;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        Group::query()->firstOrCreate(
+            ['name' => 'Complete Selular'],
+            ['code' => 'CS-GROUP'],
+        );
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'HR Admin',
+            'email' => 'hr@example.com',
+            'role' => UserRole::Hr,
+        ]);
+
+        User::factory()->bod()->create([
+            'name' => 'BOD User',
+            'email' => 'bod@example.com',
+        ]);
+
+        User::factory()->supervisor()->create([
+            'name' => 'Supervisor User',
+            'email' => 'supervisor@example.com',
         ]);
     }
 }
