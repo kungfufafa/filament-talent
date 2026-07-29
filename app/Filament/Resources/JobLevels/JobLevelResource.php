@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\JobLevels;
 
-use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\JobLevels\Pages\CreateJobLevel;
 use App\Filament\Resources\JobLevels\Pages\EditJobLevel;
 use App\Filament\Resources\JobLevels\Pages\ListJobLevels;
@@ -20,7 +19,6 @@ use UnitEnum;
 
 class JobLevelResource extends Resource
 {
-    use HidesFromEmployeeRole;
 
     protected static ?string $model = JobLevel::class;
 

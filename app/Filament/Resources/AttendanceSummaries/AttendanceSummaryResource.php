@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\AttendanceSummaries;
 
-use App\Enums\UserRole;
 use App\Filament\Resources\AttendanceSummaries\Pages\CreateAttendanceSummary;
 use App\Filament\Resources\AttendanceSummaries\Pages\EditAttendanceSummary;
 use App\Filament\Resources\AttendanceSummaries\Pages\ListAttendanceSummaries;
@@ -34,21 +33,11 @@ class AttendanceSummaryResource extends Resource
         $query = parent::getEloquentQuery();
         $user = auth()->user();
 
-        if ($user?->role === UserRole::Employee && $user->employee_id) {
+        if ($user && $user->employee_id && !$user->can('ViewAny:AttendanceSummary')) {
             $query->where('employee_id', $user->employee_id);
         }
 
         return $query;
-    }
-
-    public static function canCreate(): bool
-    {
-        return auth()->user()?->role === UserRole::Hr;
-    }
-
-    public static function canEdit($record): bool
-    {
-        return auth()->user()?->role === UserRole::Hr;
     }
 
     public static function form(Schema $schema): Schema

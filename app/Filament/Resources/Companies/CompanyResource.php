@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Companies;
 
-use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\Companies\Pages\CreateCompany;
 use App\Filament\Resources\Companies\Pages\EditCompany;
 use App\Filament\Resources\Companies\Pages\ListCompanies;
@@ -20,7 +19,6 @@ use UnitEnum;
 
 class CompanyResource extends Resource
 {
-    use HidesFromEmployeeRole;
 
     protected static ?string $model = Company::class;
 

@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\FreelanceEngagements;
 
-use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\FreelanceEngagements\Pages\CreateFreelanceEngagement;
 use App\Filament\Resources\FreelanceEngagements\Pages\EditFreelanceEngagement;
 use App\Filament\Resources\FreelanceEngagements\Pages\ListFreelanceEngagements;
@@ -20,7 +19,6 @@ use UnitEnum;
 
 class FreelanceEngagementResource extends Resource
 {
-    use HidesFromEmployeeRole;
 
     protected static ?string $model = FreelanceEngagement::class;
 

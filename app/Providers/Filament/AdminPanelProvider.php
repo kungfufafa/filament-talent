@@ -19,6 +19,9 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use App\Filament\Pages\Auth\CoreLogin;
+use App\Http\Middleware\EnsureCoreSystemAccess;
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -28,8 +31,13 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(CoreLogin::class)
+            ->renderHook(
+                'panels::auth.login.form.after',
+                fn () => view('filament.auth.whatsapp-button')->render()
+            )
             ->plugin(MekayaPlugin::make())
+            ->plugin(FilamentShieldPlugin::make())
             ->registration(null)
             ->colors([
                 'primary' => Color::Red,
@@ -57,6 +65,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                EnsureCoreSystemAccess::class,
             ]);
     }
 }

@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Organizations;
 
-use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\Organizations\Pages\CreateOrganization;
 use App\Filament\Resources\Organizations\Pages\EditOrganization;
 use App\Filament\Resources\Organizations\Pages\ListOrganizations;
@@ -20,7 +19,6 @@ use UnitEnum;
 
 class OrganizationResource extends Resource
 {
-    use HidesFromEmployeeRole;
 
     protected static ?string $model = Organization::class;
 

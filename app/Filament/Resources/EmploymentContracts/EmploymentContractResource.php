@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\EmploymentContracts;
 
-use App\Filament\Concerns\HidesFromEmployeeRole;
 use App\Filament\Resources\EmploymentContracts\Pages\CreateEmploymentContract;
 use App\Filament\Resources\EmploymentContracts\Pages\EditEmploymentContract;
 use App\Filament\Resources\EmploymentContracts\Pages\ListEmploymentContracts;
@@ -20,7 +19,6 @@ use UnitEnum;
 
 class EmploymentContractResource extends Resource
 {
-    use HidesFromEmployeeRole;
 
     protected static ?string $model = EmploymentContract::class;
 
