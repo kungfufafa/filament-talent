@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'core' => [
+        'client_id' => env('CORE_CLIENT_ID'),
+        'client_secret' => env('CORE_CLIENT_SECRET'),
+        'redirect' => env('CORE_REDIRECT_URI', 'http://talent.test/auth/callback'),
+    ],
+
 ];

@@ -1,16 +1,9 @@
 <?php
 
-use App\Livewire\Auth\PhoneLogin;
-use Filament\Http\Middleware\DisableBladeIconComponents;
-use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use App\Http\Controllers\CoreSsoController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/admin');
 
-Route::get('/phone-login', PhoneLogin::class)
-    ->middleware([
-        'web',
-        DisableBladeIconComponents::class,
-        DispatchServingFilamentEvent::class,
-    ])
-    ->name('login.phone');
+Route::get('/auth/redirect', [CoreSsoController::class, 'redirect'])->name('sso.redirect');
+Route::get('/auth/callback', [CoreSsoController::class, 'callback'])->name('sso.callback');

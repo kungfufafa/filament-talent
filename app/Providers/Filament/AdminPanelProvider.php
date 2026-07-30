@@ -31,11 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login(CoreLogin::class)
-            ->renderHook(
-                'panels::auth.login.form.after',
-                fn () => view('filament.auth.whatsapp-button')->render()
-            )
+            ->login(\App\Filament\Pages\Auth\SsoLogin::class)
             ->plugin(MekayaPlugin::make())
             ->plugin(FilamentShieldPlugin::make())
             ->registration(null)
