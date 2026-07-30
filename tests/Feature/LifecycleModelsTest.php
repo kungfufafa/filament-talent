@@ -13,6 +13,7 @@ use App\Models\Reprimand;
 use App\Models\User;
 use App\Services\StartEmployeeChecklist;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class LifecycleModelsTest extends TestCase
@@ -21,6 +22,8 @@ class LifecycleModelsTest extends TestCase
 
     public function test_starting_checklist_copies_template_items(): void
     {
+        Permission::create(['name' => 'Update:EmployeeChecklist']);
+
         $template = ChecklistTemplate::factory()->create([
             'type' => ChecklistType::In,
             'name' => 'Default IN',
@@ -45,7 +48,8 @@ class LifecycleModelsTest extends TestCase
         $this->assertSame(0.0, $checklist->progress_percent);
 
         $item = $checklist->items->first();
-        $hr = User::factory()->hr()->create();
+        $hr = User::factory()->create();
+        $hr->syncPermissions(['Update:EmployeeChecklist']);
         $item->markDone($hr);
 
         $this->assertTrue($item->fresh()->is_done);
